@@ -1,6 +1,6 @@
 {
   "name": "gladys-m-bus-filaire",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Wired M-Bus meters for Gladys Assistant, read through a TCP gateway.",
   "type": "module",

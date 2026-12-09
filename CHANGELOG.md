@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - Reading of wired M-Bus meters (libmbus-style primary addressing) through a TCP gateway, with a built-in decoder of the variable data structure.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, the Open-Meteo weather example and their tests from the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-m-bus-filaire/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-m-bus-filaire/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-m-bus-filaire/releases/tag/v1.1.0
