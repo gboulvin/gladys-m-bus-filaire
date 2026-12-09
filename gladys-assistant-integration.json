@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "M-Bus filaire",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Compteurs M-Bus filaires (libmbus)",
+    "fr": "Intégration M-Bus filaire pour Gladys Assistant.",
+    "de": "M-Bus filaire-Integration für Gladys Assistant.",
+    "es": "Integración de M-Bus filaire para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-m-bus-filaire:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-m-bus-filaire/main/cover.png",
+  "categories": ["protocols", "energy"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
