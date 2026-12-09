@@ -2,7 +2,7 @@
   "name": "gladys-m-bus-filaire",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Wired M-Bus meters for Gladys Assistant, read through a TCP gateway.",
   "type": "module",
   "main": "index.js",
   "scripts": {

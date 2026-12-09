@@ -3,177 +3,337 @@
   "type": "device",
   "name": "M-Bus filaire",
   "description": {
-    "en": "Compteurs M-Bus filaires (libmbus)",
-    "fr": "Intégration M-Bus filaire pour Gladys Assistant.",
-    "de": "M-Bus filaire-Integration für Gladys Assistant.",
-    "es": "Integración de M-Bus filaire para Gladys Assistant."
+    "en": "Read wired M-Bus meters (energy, water, gas, heat) through a TCP gateway",
+    "fr": "Lit vos compteurs M-Bus filaires (énergie, eau, gaz, chaleur) via une passerelle TCP",
+    "de": "Liest kabelgebundene M-Bus-Zähler (Strom, Wasser, Gas, Wärme) über ein TCP-Gateway",
+    "es": "Lee contadores M-Bus por cable (energía, agua, gas, calor) mediante pasarela TCP"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-m-bus-filaire:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-m-bus-filaire/main/cover.png",
   "categories": ["protocols", "energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Wired M-Bus meters are read through a TCP gateway: a M-Bus master / level converter exposed on the network by a serial-to-Ethernet gateway. Enter its address and the primary addresses of your meters, then click Scan in Gladys.",
+        "fr": "Les compteurs M-Bus filaires sont lus via une passerelle TCP : un maître / convertisseur de niveau M-Bus exposé sur le réseau par une passerelle série-Ethernet. Saisissez son adresse et les adresses primaires de vos compteurs, puis lancez la recherche dans Gladys.",
+        "de": "Kabelgebundene M-Bus-Zähler werden über ein TCP-Gateway gelesen: ein M-Bus-Master bzw. Pegelwandler, den ein Seriell-Ethernet-Gateway im Netzwerk bereitstellt. Geben Sie dessen Adresse und die Primäradressen Ihrer Zähler ein und starten Sie dann die Suche in Gladys.",
+        "es": "Los contadores M-Bus por cable se leen mediante una pasarela TCP: un maestro / convertidor de nivel M-Bus expuesto en la red por una pasarela serie-Ethernet. Introduzca su dirección y las direcciones primarias de sus contadores y lance la búsqueda en Gladys."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/rscada/libmbus",
+          "label": {
+            "en": "libmbus, the M-Bus reference library",
+            "fr": "libmbus, la bibliothèque M-Bus de référence",
+            "de": "libmbus, die M-Bus-Referenzbibliothek",
+            "es": "libmbus, la biblioteca M-Bus de referencia"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Gateway address",
+        "fr": "Adresse de la passerelle",
+        "de": "Adresse des Gateways",
+        "es": "Dirección de la pasarela"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address or host name of the M-Bus TCP gateway.",
+        "fr": "Adresse IP ou nom d'hôte de la passerelle M-Bus TCP.",
+        "de": "IP-Adresse oder Hostname des M-Bus-TCP-Gateways.",
+        "es": "Dirección IP o nombre de host de la pasarela M-Bus TCP."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "port",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Gateway port",
+        "fr": "Port de la passerelle",
+        "de": "Port des Gateways",
+        "es": "Puerto de la pasarela"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "TCP port of the gateway.",
+        "fr": "Port TCP de la passerelle.",
+        "de": "TCP-Port des Gateways.",
+        "es": "Puerto TCP de la pasarela."
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "default": 10001,
+      "min": 1,
+      "max": 65535
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "addresses",
+      "type": "string",
+      "label": {
+        "en": "Meter addresses",
+        "fr": "Adresses des compteurs",
+        "de": "Zähleradressen",
+        "es": "Direcciones de los contadores"
+      },
+      "description": {
+        "en": "Primary addresses (0 to 250), separated by commas; ranges allowed.",
+        "fr": "Adresses primaires (0 à 250), séparées par des virgules ; plages admises.",
+        "de": "Primäradressen (0 bis 250), durch Kommas getrennt; Bereiche erlaubt.",
+        "es": "Direcciones primarias (0 a 250), separadas por comas; se admiten rangos."
+      },
+      "placeholder": {
+        "en": "e.g. 1, 2, 5-8",
+        "fr": "ex. 1, 2, 5-8",
+        "de": "z. B. 1, 2, 5-8",
+        "es": "p. ej. 1, 2, 5-8"
+      },
+      "required": true,
+      "default": "1"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de lecture (s)",
+        "de": "Leseintervall (s)",
+        "es": "Intervalo de lectura (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often meters are read, in seconds (one minute minimum). Meters are slow: avoid reading too often.",
+        "fr": "Fréquence de lecture des compteurs, en secondes (une minute minimum). Les compteurs sont lents : évitez de lire trop souvent.",
+        "de": "Wie oft Zähler gelesen werden, in Sekunden (mindestens eine Minute). Zähler sind langsam: nicht zu oft lesen.",
+        "es": "Frecuencia de lectura de los contadores, en segundos (mínimo un minuto). Los contadores son lentos: evite leer demasiado."
       },
       "required": false,
-      "default": 300,
+      "default": 900,
       "min": 60,
-      "max": 3600
+      "max": 86400
+    },
+    {
+      "key": "timeout",
+      "type": "number",
+      "label": {
+        "en": "Answer timeout (s)",
+        "fr": "Délai de réponse (s)",
+        "de": "Antwort-Timeout (s)",
+        "es": "Tiempo de espera (s)"
+      },
+      "description": {
+        "en": "How long to wait for a meter to answer.",
+        "fr": "Durée d'attente de la réponse d'un compteur.",
+        "de": "Wie lange auf die Antwort eines Zählers gewartet wird.",
+        "es": "Tiempo de espera de la respuesta de un contador."
+      },
+      "required": false,
+      "default": 8,
+      "min": 1,
+      "max": 60
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the gateway and meters",
+        "fr": "Tester la passerelle et les compteurs",
+        "de": "Gateway und Zähler testen",
+        "es": "Probar la pasarela y los contadores"
+      },
+      "timeout_seconds": 120
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "meter_offline",
+      "label": {
+        "en": "Meter offline",
+        "fr": "Compteur hors ligne",
+        "de": "Zähler offline",
+        "es": "Contador sin conexión"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A meter stopped answering on the M-Bus.",
+        "fr": "Un compteur ne répond plus sur le bus M-Bus.",
+        "de": "Ein Zähler antwortet nicht mehr am M-Bus.",
+        "es": "Un contador ha dejado de responder en el bus M-Bus."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "meter",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
+        },
+        {
+          "key": "address",
+          "type": "number",
+          "label": {
+            "en": "M-Bus address",
+            "fr": "Adresse M-Bus",
+            "de": "M-Bus-Adresse",
+            "es": "Dirección M-Bus"
+          }
+        }
+      ]
+    },
+    {
+      "key": "meter_online",
+      "label": {
+        "en": "Meter back online",
+        "fr": "Compteur de nouveau en ligne",
+        "de": "Zähler wieder online",
+        "es": "Contador de nuevo en línea"
+      },
+      "description": {
+        "en": "A meter that was offline answers again.",
+        "fr": "Un compteur qui était hors ligne répond de nouveau.",
+        "de": "Ein Zähler, der offline war, antwortet wieder.",
+        "es": "Un contador que estaba sin conexión vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "meter",
+          "type": "string",
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
+        },
+        {
+          "key": "address",
+          "type": "number",
+          "label": {
+            "en": "M-Bus address",
+            "fr": "Adresse M-Bus",
+            "de": "M-Bus-Adresse",
+            "es": "Dirección M-Bus"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_meters",
+      "label": {
+        "en": "Read the meters now",
+        "fr": "Lire les compteurs maintenant",
+        "de": "Zähler jetzt lesen",
+        "es": "Leer los contadores ahora"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read one meter, or all of them if none is chosen.",
+        "fr": "Lit un compteur, ou tous si aucun n'est choisi.",
+        "de": "Liest einen Zähler oder alle, wenn keiner gewählt ist.",
+        "es": "Lee un contador, o todos si no se elige ninguno."
+      },
+      "timeout_seconds": 120,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "refreshed",
+          "type": "number",
+          "label": {
+            "en": "Meters read",
+            "fr": "Compteurs lus",
+            "de": "Gelesene Zähler",
+            "es": "Contadores leídos"
+          }
+        },
+        {
+          "key": "failed",
+          "type": "number",
+          "label": {
+            "en": "Meters failed",
+            "fr": "Compteurs en échec",
+            "de": "Fehlgeschlagene Zähler",
+            "es": "Contadores con error"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "meters_status",
+      "label": {
+        "en": "M-Bus meters",
+        "fr": "Compteurs M-Bus",
+        "de": "M-Bus-Zähler",
+        "es": "Contadores M-Bus"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Live main value and connection state of each meter.",
+        "fr": "Valeur principale en direct et état de connexion de chaque compteur.",
+        "de": "Hauptwert live und Verbindungsstatus jedes Zählers.",
+        "es": "Valor principal en directo y estado de conexión de cada contador."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 120
     }
   ]
 }

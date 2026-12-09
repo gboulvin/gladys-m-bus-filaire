@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the M-Bus filaire integration, created from the Gladys JavaScript template.
+- Reading of wired M-Bus meters (libmbus-style primary addressing) through a TCP gateway, with a built-in decoder of the variable data structure.
+- One device per meter, identified by manufacturer and serial number: energy, power, voltage, current, volume, flow and temperatures.
+- Scene triggers `meter_offline` and `meter_online`, scene action `refresh_meters`, dashboard widget `meters_status`.
+- Configuration test action, manifest texts and documentation in English, French, German and Spanish, cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: already at the latest version (0.16.1).
+
+### Removed
+
+- The demo devices, the Open-Meteo weather example and their tests from the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-m-bus-filaire/commits/main
