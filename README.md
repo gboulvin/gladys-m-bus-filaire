@@ -1,12 +1,10 @@
 # M-Bus filaire
 
-Compteurs M-Bus filaires (libmbus)
-
-_Intégration M-Bus filaire pour Gladys Assistant._
+Wired M-Bus meters for Gladys Assistant, read locally through a TCP gateway (serial-to-Ethernet / `ser2net`).
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-m-bus-filaire/issues).
+> Status: first version. Follow the progress in the [issues](https://github.com/gboulvin/gladys-m-bus-filaire/issues).
 
 ## Install
 

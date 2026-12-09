@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f2a43"/>
+  <rect y="400" width="800" height="134" fill="#0b2035"/>
+  <!-- the bus: one wire running between meters -->
+  <path d="M0 430 H800" stroke="#f5a623" stroke-width="8"/>
+  <path d="M0 462 H800" stroke="#8fb8de" stroke-width="8"/>
+  <g stroke="#f5a623" stroke-width="6">
+    <path d="M150 430 V395"/><path d="M400 430 V395"/><path d="M650 430 V395"/>
+  </g>
+  <!-- three meters -->
+  <g>
+    <rect x="95" y="250" width="110" height="145" rx="14" fill="#e8f1f9"/>
+    <rect x="110" y="268" width="80" height="38" rx="5" fill="#16324d"/>
+    <text x="150" y="296" font-family="monospace" font-size="24" font-weight="700" fill="#7be0a3" text-anchor="middle">1234</text>
+    <circle cx="150" cy="345" r="20" fill="none" stroke="#16324d" stroke-width="5"/>
+    <path d="M150 345 L162 335" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+    <rect x="345" y="250" width="110" height="145" rx="14" fill="#e8f1f9"/>
+    <rect x="360" y="268" width="80" height="38" rx="5" fill="#16324d"/>
+    <text x="400" y="296" font-family="monospace" font-size="24" font-weight="700" fill="#7be0a3" text-anchor="middle">0567</text>
+    <circle cx="400" cy="345" r="20" fill="none" stroke="#16324d" stroke-width="5"/>
+    <path d="M400 345 L412 335" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+    <rect x="595" y="250" width="110" height="145" rx="14" fill="#e8f1f9"/>
+    <rect x="610" y="268" width="80" height="38" rx="5" fill="#16324d"/>
+    <text x="650" y="296" font-family="monospace" font-size="24" font-weight="700" fill="#7be0a3" text-anchor="middle">8901</text>
+    <circle cx="650" cy="345" r="20" fill="none" stroke="#16324d" stroke-width="5"/>
+    <path d="M650 345 L662 335" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="120" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" fill="#ffffff" text-anchor="middle">M-Bus filaire</text>
+  <text x="400" y="180" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#8fb8de" text-anchor="middle">Compteurs M-Bus pour Gladys Assistant</text>
+</svg>
